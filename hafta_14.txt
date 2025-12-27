@@ -1,0 +1,34 @@
+SELECT       *
+FROM            alinan_sut
+where sut_lt <(select avg (sut_lt) as ort
+FROM            alinan_sut)
+ 
+
+select alinan_sut.musteri_kodu,sum(alinan_sut.sut_tutar) as toplam_alinan,sum(verilen_urun.urun_tutar) as toplam_verilen
+from alinan_sut
+INNER JOIN  verilen_urun
+ ON alinan_sut.musteri_kodu=verilen_urun.musteri_kodu
+GROUP BY alinan_sut.musteri_kodu
+ORDER BY musteri_kodu DESc
+
+
+create procedure musteri_hesap_getir
+@p1 int
+ as  begin 
+ select alinan_sut.musteri_kodu,sum(alinan_sut.sut_tutar) as toplam_alinan,sum(verilen_urun.urun_tutar) as toplam_verilen
+from alinan_sut
+INNER JOIN  verilen_urun
+ ON alinan_sut.musteri_kodu=verilen_urun.musteri_kodu
+ where (alinan_sut.musteri_kodu=@p1)
+GROUP BY alinan_sut.musteri_kodu
+ORDER BY musteri_kodu DESc
+
+end
+
+
+exec musteri_hesap_getir
+@p1 =203
+
+
+
+exec alacali_buay  @tarih1='2015-03-01',@tarih2= '2015-03-30';
